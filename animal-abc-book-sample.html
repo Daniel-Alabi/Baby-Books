@@ -1,0 +1,275 @@
+<!-- A-Z Trilingual Animal Book — STYLE SAMPLE (cover + A, B, C) -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap');
+
+  :root{
+    --paper:#fbf3e2;
+    --paper-edge:#f1e4c9;
+    --ink:#4a3f35;
+    --en:#e8745a;     /* warm coral */
+    --es:#f0a93b;     /* sunflower  */
+    --fr:#5fa39a;     /* sea teal   */
+    --sky:#cfe7ef;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  .book-stage{
+    font-family:'Nunito',sans-serif;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #fdf8ee 0%, #efe2c8 70%, #e6d6b6 100%);
+    min-height:600px;
+    display:flex;flex-direction:column;align-items:center;
+    padding:24px 16px 16px;
+    border-radius:18px;
+  }
+  .book{
+    position:relative;width:100%;max-width:520px;aspect-ratio:4/5;
+    border-radius:16px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(74,63,53,.28), inset 0 0 0 1px rgba(255,255,255,.4);
+  }
+  .page{
+    position:absolute;inset:0;opacity:0;visibility:hidden;
+    transform:scale(.97) rotateY(6deg);
+    transition:opacity .45s ease, transform .45s ease;
+    background:var(--paper);
+    display:flex;flex-direction:column;
+    /* subtle paper grain */
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.5) 0, transparent 40%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+  .page.active{opacity:1;visibility:visible;transform:none}
+
+  /* ---- Cover ---- */
+  .cover{
+    background:
+      radial-gradient(130% 100% at 50% -10%, #ffe6b0 0%, #f3b14a 55%, #e8745a 120%);
+    align-items:center;justify-content:center;text-align:center;color:#fff;
+    padding:40px 28px;
+  }
+  .cover h1{
+    font-family:'Baloo 2',cursive;font-weight:800;line-height:.95;
+    font-size:clamp(38px,11vw,68px);
+    text-shadow:0 4px 0 rgba(0,0,0,.12);
+    letter-spacing:.5px;
+  }
+  .cover .sub{
+    margin-top:14px;font-weight:700;font-size:clamp(15px,4vw,20px);
+    background:rgba(255,255,255,.22);padding:8px 18px;border-radius:999px;
+    backdrop-filter:blur(2px);
+  }
+  .cover .langs{margin-top:26px;display:flex;gap:10px;font-family:'Baloo 2';font-weight:700}
+  .cover .langs span{background:#fff;color:var(--ink);padding:6px 14px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+  .cover .critters{font-size:40px;margin-top:30px;letter-spacing:6px}
+
+  /* ---- Animal pages ---- */
+  .scene{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .bigletter{
+    position:absolute;font-family:'Baloo 2';font-weight:800;
+    font-size:62vw;max-font-size:340px;line-height:1;
+    color:rgba(74,63,53,.06);top:50%;left:50%;transform:translate(-50%,-54%);
+    pointer-events:none;user-select:none;
+  }
+  .art{width:78%;max-width:360px;position:relative;z-index:2;filter:drop-shadow(0 12px 14px rgba(74,63,53,.18))}
+  .ground{
+    position:absolute;left:0;right:0;bottom:0;height:26%;
+    background:linear-gradient(180deg, transparent, rgba(146,184,140,.35));
+    border-radius:50% 50% 0 0 / 60% 60% 0 0;
+  }
+  .names{
+    background:var(--paper-edge);padding:16px 18px 20px;
+    border-top:3px dashed rgba(74,63,53,.18);
+  }
+  .name-row{display:flex;align-items:center;gap:12px;margin:7px 0}
+  .flag{
+    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-weight:800;color:#fff;font-size:13px;
+  }
+  .flag.en{background:var(--en)} .flag.es{background:var(--es)} .flag.fr{background:var(--fr)}
+  .name-word{font-family:'Baloo 2';font-weight:700;font-size:clamp(20px,6vw,28px);color:var(--ink)}
+  .name-lang{font-size:11px;font-weight:700;color:rgba(74,63,53,.55);text-transform:uppercase;letter-spacing:1px}
+  .name-text{display:flex;flex-direction:column;line-height:1.05}
+
+  /* ---- Controls ---- */
+  .controls{display:flex;align-items:center;gap:18px;margin-top:18px}
+  .controls button{
+    font-family:'Baloo 2';font-weight:700;font-size:16px;color:#fff;
+    background:var(--en);border:none;border-radius:14px;padding:10px 20px;
+    cursor:pointer;box-shadow:0 5px 0 #c4553c;transition:transform .1s, box-shadow .1s;
+  }
+  .controls button:active{transform:translateY(3px);box-shadow:0 2px 0 #c4553c}
+  .controls button:disabled{opacity:.4;cursor:default;box-shadow:0 5px 0 #c4553c}
+  .pageno{font-family:'Baloo 2';font-weight:700;color:var(--ink);min-width:70px;text-align:center}
+  .hint{margin-top:8px;font-size:12px;color:rgba(74,63,53,.6);font-weight:600}
+</style>
+
+<div class="book-stage">
+  <div class="book" id="book">
+
+    <!-- COVER -->
+    <section class="page cover active">
+      <div class="critters">🦙 🐻 🐱</div>
+      <h1>My A–Z<br>Animal Book</h1>
+      <div class="sub">in 3 languages</div>
+      <div class="langs"><span>English</span><span>Español</span><span>Français</span></div>
+    </section>
+
+    <!-- A — ALPACA -->
+    <section class="page">
+      <div class="scene">
+        <div class="bigletter">A</div>
+        <div class="ground"></div>
+        <svg class="art" viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- legs -->
+          <rect x="86" y="190" width="16" height="48" rx="8" fill="#e9d9bd"/>
+          <rect x="138" y="190" width="16" height="48" rx="8" fill="#e9d9bd"/>
+          <!-- body fluff -->
+          <g fill="#f6ead2">
+            <ellipse cx="120" cy="170" rx="70" ry="56"/>
+            <circle cx="70" cy="150" r="26"/><circle cx="170" cy="150" r="26"/>
+            <circle cx="92" cy="128" r="24"/><circle cx="148" cy="128" r="24"/>
+            <circle cx="120" cy="120" r="26"/>
+          </g>
+          <!-- neck -->
+          <path d="M118 150 q-12 -60 22 -86 l24 14 q-22 24 -10 78 z" fill="#f3e5c9"/>
+          <!-- scarf -->
+          <path d="M120 96 q22 6 40 -2 l4 16 q-20 8 -42 2 z" fill="#5fa39a"/>
+          <rect x="120" y="104" width="12" height="26" rx="5" fill="#5fa39a"/>
+          <!-- head -->
+          <ellipse cx="150" cy="74" rx="30" ry="26" fill="#f6ead2"/>
+          <!-- ears -->
+          <path d="M132 52 l-4 -22 14 8 z" fill="#f3e5c9"/>
+          <path d="M168 52 l8 -22 -14 6 z" fill="#f3e5c9"/>
+          <!-- snout -->
+          <ellipse cx="158" cy="86" rx="16" ry="13" fill="#fff6e8"/>
+          <!-- eyes -->
+          <circle cx="142" cy="70" r="5.5" fill="#4a3f35"/><circle cx="160" cy="70" r="5.5" fill="#4a3f35"/>
+          <circle cx="144" cy="68" r="1.8" fill="#fff"/><circle cx="162" cy="68" r="1.8" fill="#fff"/>
+          <!-- cheeks + nose -->
+          <circle cx="136" cy="82" r="5" fill="#f4b6a6" opacity=".8"/>
+          <circle cx="168" cy="82" r="5" fill="#f4b6a6" opacity=".8"/>
+          <ellipse cx="158" cy="84" rx="4" ry="2.6" fill="#c98a78"/>
+          <path d="M156 90 q2 4 6 1" stroke="#c98a78" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="names">
+        <div class="name-row"><div class="flag en">EN</div><div class="name-text"><span class="name-lang">English</span><span class="name-word">Alpaca</span></div></div>
+        <div class="name-row"><div class="flag es">ES</div><div class="name-text"><span class="name-lang">Español</span><span class="name-word">Alpaca</span></div></div>
+        <div class="name-row"><div class="flag fr">FR</div><div class="name-text"><span class="name-lang">Français</span><span class="name-word">Alpaga</span></div></div>
+      </div>
+    </section>
+
+    <!-- B — BEAR -->
+    <section class="page">
+      <div class="scene">
+        <div class="bigletter">B</div>
+        <div class="ground"></div>
+        <svg class="art" viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- legs -->
+          <ellipse cx="92" cy="226" rx="26" ry="18" fill="#a9714a"/>
+          <ellipse cx="148" cy="226" rx="26" ry="18" fill="#a9714a"/>
+          <circle cx="92" cy="222" r="9" fill="#caa07a"/><circle cx="148" cy="222" r="9" fill="#caa07a"/>
+          <!-- body -->
+          <ellipse cx="120" cy="168" rx="64" ry="62" fill="#b87d52"/>
+          <ellipse cx="120" cy="182" rx="40" ry="42" fill="#e3c39c"/>
+          <!-- ears -->
+          <circle cx="80" cy="74" r="22" fill="#b87d52"/><circle cx="160" cy="74" r="22" fill="#b87d52"/>
+          <circle cx="80" cy="74" r="11" fill="#caa07a"/><circle cx="160" cy="74" r="11" fill="#caa07a"/>
+          <!-- head -->
+          <circle cx="120" cy="92" r="50" fill="#b87d52"/>
+          <!-- muzzle -->
+          <ellipse cx="120" cy="108" rx="28" ry="22" fill="#e3c39c"/>
+          <!-- eyes -->
+          <circle cx="104" cy="86" r="6" fill="#4a3f35"/><circle cx="136" cy="86" r="6" fill="#4a3f35"/>
+          <circle cx="106" cy="84" r="2" fill="#fff"/><circle cx="138" cy="84" r="2" fill="#fff"/>
+          <!-- cheeks -->
+          <circle cx="96" cy="104" r="7" fill="#f4b6a6" opacity=".7"/>
+          <circle cx="144" cy="104" r="7" fill="#f4b6a6" opacity=".7"/>
+          <!-- nose + mouth -->
+          <ellipse cx="120" cy="100" rx="8" ry="6" fill="#4a3f35"/>
+          <path d="M120 106 v6 M120 112 q-7 6 -13 1 M120 112 q7 6 13 1" stroke="#4a3f35" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="names">
+        <div class="name-row"><div class="flag en">EN</div><div class="name-text"><span class="name-lang">English</span><span class="name-word">Bear</span></div></div>
+        <div class="name-row"><div class="flag es">ES</div><div class="name-text"><span class="name-lang">Español</span><span class="name-word">Oso</span></div></div>
+        <div class="name-row"><div class="flag fr">FR</div><div class="name-text"><span class="name-lang">Français</span><span class="name-word">Ours</span></div></div>
+      </div>
+    </section>
+
+    <!-- C — CAT -->
+    <section class="page">
+      <div class="scene">
+        <div class="bigletter">C</div>
+        <div class="ground"></div>
+        <svg class="art" viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- tail -->
+          <path d="M178 210 q44 -6 30 -54 q-2 -16 -16 -10 q10 6 6 24 q-6 30 -34 26 z" fill="#ef9d4e"/>
+          <!-- body -->
+          <path d="M78 232 q-14 -78 42 -86 q56 8 42 86 z" fill="#f3a94f"/>
+          <!-- belly -->
+          <path d="M104 232 q-6 -52 16 -58 q22 6 16 58 z" fill="#fde3c0"/>
+          <!-- stripes -->
+          <path d="M90 150 q14 -6 28 0 M88 172 q16 -6 32 0 M120 150 q14 -6 28 0 M120 172 q16 -6 32 0" stroke="#e0863a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- head -->
+          <circle cx="120" cy="100" r="50" fill="#f3a94f"/>
+          <!-- ears -->
+          <path d="M78 72 l-6 -34 36 14 z" fill="#f3a94f"/>
+          <path d="M162 72 l6 -34 -36 14 z" fill="#f3a94f"/>
+          <path d="M82 66 l-2 -18 18 8 z" fill="#f4b6a6"/>
+          <path d="M158 66 l2 -18 -18 8 z" fill="#f4b6a6"/>
+          <!-- stripes on head -->
+          <path d="M120 54 v14 M104 58 l3 14 M136 58 l-3 14" stroke="#e0863a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- eyes -->
+          <ellipse cx="102" cy="98" rx="8" ry="10" fill="#4a3f35"/><ellipse cx="138" cy="98" rx="8" ry="10" fill="#4a3f35"/>
+          <circle cx="104" cy="94" r="2.4" fill="#fff"/><circle cx="140" cy="94" r="2.4" fill="#fff"/>
+          <!-- cheeks -->
+          <circle cx="92" cy="116" r="7" fill="#f4b6a6" opacity=".7"/>
+          <circle cx="148" cy="116" r="7" fill="#f4b6a6" opacity=".7"/>
+          <!-- nose + mouth -->
+          <path d="M114 112 h12 l-6 6 z" fill="#e07a6a"/>
+          <path d="M120 118 v5 M120 123 q-7 6 -13 2 M120 123 q7 6 13 2" stroke="#4a3f35" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- whiskers -->
+          <path d="M88 108 l-26 -6 M88 116 l-26 4 M152 108 l26 -6 M152 116 l26 4" stroke="#4a3f35" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="names">
+        <div class="name-row"><div class="flag en">EN</div><div class="name-text"><span class="name-lang">English</span><span class="name-word">Cat</span></div></div>
+        <div class="name-row"><div class="flag es">ES</div><div class="name-text"><span class="name-lang">Español</span><span class="name-word">Gato</span></div></div>
+        <div class="name-row"><div class="flag fr">FR</div><div class="name-text"><span class="name-lang">Français</span><span class="name-word">Chat</span></div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button id="prev">‹ Back</button>
+    <div class="pageno" id="pageno">Cover</div>
+    <button id="next">Next ›</button>
+  </div>
+  <div class="hint">Tip: you can also tap the right or left side of the book to turn pages.</div>
+</div>
+
+<script>
+  const pages=[...document.querySelectorAll('.page')];
+  const labels=['Cover','A · Alpaca','B · Bear','C · Cat'];
+  let i=0;
+  const show=n=>{
+    i=Math.max(0,Math.min(pages.length-1,n));
+    pages.forEach((p,k)=>p.classList.toggle('active',k===i));
+    document.getElementById('pageno').textContent=labels[i];
+    document.getElementById('prev').disabled=i===0;
+    document.getElementById('next').disabled=i===pages.length-1;
+  };
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('book').onclick=e=>{
+    const r=e.currentTarget.getBoundingClientRect();
+    (e.clientX-r.left)/r.width>0.5?show(i+1):show(i-1);
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight')show(i+1);
+    if(e.key==='ArrowLeft')show(i-1);
+  });
+  show(0);
+</script>
