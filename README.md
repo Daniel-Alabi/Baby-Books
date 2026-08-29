@@ -1,3 +1,5 @@
 This is for app ideas for toddler learning
 
-I plean on adding some audio
+I plan on adding some audios in the future!
+
+JJ
